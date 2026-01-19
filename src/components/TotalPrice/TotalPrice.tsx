@@ -7,9 +7,8 @@ import {NavLink} from "react-router-dom";
 import Spinner from "../UI/Spinner/Spinner.tsx";
 
 const TotalPrice = () => {
-
     const [loading, setLoading] = useState<boolean>(false);
-    const [totalPrice, setTotalPrice] = useState<number>();
+    const [totalPrice, setTotalPrice] = useState<number>(0);
 
     const fetchCalories = useCallback(async () => {
         try {
@@ -47,8 +46,10 @@ const TotalPrice = () => {
           {loading && <Spinner/>}
           {!loading && (
               <Box sx={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-                  <p>Total calories: {totalPrice}</p>
-                  <Button variant="outlined" component={NavLink} to={'/meals/new'}>Add new meal</Button>
+                  <p><strong>Total calories: </strong>{totalPrice}  kcal</p>
+                  <Button variant="outlined"
+                          component={NavLink}
+                          to={'/meals/new'}>Add new meal </Button>
               </Box>
           )}
       </>

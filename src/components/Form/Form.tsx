@@ -35,7 +35,7 @@ const Form: React.FC<Props> = ({isEdit = false,idMeal=null, defaultValues={
 
         try {
             setLoading(true);
-            if(form.description.trim().length > 0 && form.kcal > 0 && form.kcal){
+            if(form.description.trim().length > 0 && form.kcal > 1 && form.type){
                 if (isEdit && idMeal) {
                     await axiosApi.put(`/meals/${idMeal}.json`, {...form, kcal: Number(form.kcal)});
                     toast.success('Calories updated successfully!');
@@ -44,6 +44,10 @@ const Form: React.FC<Props> = ({isEdit = false,idMeal=null, defaultValues={
                     toast.success('Calories created successfully!');
                     navigate('/')
                 }
+            } else if(form.kcal < 1){
+                toast.success('Calories cant be less than zero!');
+            } else {
+                toast.success('All field must be filled!');
             }
         } finally {
             setLoading(false);

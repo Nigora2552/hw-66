@@ -10,16 +10,18 @@ import {useNavigate} from 'react-router-dom'
 
 interface Props {
     isEdit?: boolean;
+    defaultValues?: formMutation;
+    idMeal?: string | null;
 }
 
-const Form: React.FC<Props> = ({isEdit = false}) => {
+const Form: React.FC<Props> = ({isEdit = false,idMeal=null, defaultValues={
+    type: '',
+    description: '',
+    kcal: 0,
+}}) => {
     const navigate = useNavigate();
     const [loading, setLoading] = useState<boolean>(false)
-    const [form, setForm] = useState<formMutation>({
-        type: '',
-        description: '',
-        kcal: 0,
-    });
+    const [form, setForm] = useState<formMutation>(defaultValues);
 
     const onChangeField = (event: React.ChangeEvent<HTMLTextAreaElement | HTMLSelectElement | HTMLInputElement>) => {
         const {name, value} = event.target;
@@ -30,26 +32,25 @@ const Form: React.FC<Props> = ({isEdit = false}) => {
     const onSubmitForm = async (event: React.FormEvent) => {
         event.preventDefault();
 
+
         try {
             setLoading(true);
-            if (isEdit) {
-
-            } else {
-                await axiosApi.post('/meals.json', {...form, kcal: Number(form.kcal)});
-                toast.success('Calories created successfully!');
-                navigate('/')
+            if(form.description.trim().length > 0 && form.kcal > 0 && form.kcal){
+                if (isEdit && idMeal) {
+                    await axiosApi.put(`/meals/${idMeal}.json`, {...form, kcal: Number(form.kcal)});
+                    toast.success('Calories updated successfully!');
+                } else {
+                    await axiosApi.post('/meals.json', {...form, kcal: Number(form.kcal)});
+                    toast.success('Calories created successfully!');
+                    navigate('/')
+                }
             }
-
         } finally {
             setLoading(false);
 
         }
 
-        setForm({
-            type: '',
-            description: '',
-            kcal: 0,
-        })
+        setForm(defaultValues)
     }
 
     return (

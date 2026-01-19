@@ -15,7 +15,7 @@ function App() {
                 <Container maxWidth='lg'>
                     <Routes>
                         <Route path='/' element={(<CaloriesCard/>)}/>
-                        <Route path='/meals/:id' element={(<EditTracker/>)}/>
+                        <Route path='/meals/:id/edit' element={(<EditTracker/>)}/>
                         <Route path='/meals/new' element={(<Form/>)}/>
                         <Route path='*' element={(<h1>Page not found</h1>)}/>
                     </Routes>
